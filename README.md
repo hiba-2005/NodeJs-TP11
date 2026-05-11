@@ -1,70 +1,186 @@
-# Getting Started with Create React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# TP 11 — Communication HTTP entre Frontend et Backend avec Fetch et Axios
 
-## Available Scripts
+## Description
+Ce projet React permet de comprendre la communication HTTP entre un frontend et un backend REST à l’aide de :
 
-In the project directory, you can run:
+- Fetch API
+- Axios
+- JSON Server
 
-### `npm start`
+Le projet démontre les opérations CRUD, la gestion des erreurs, les uploads de fichiers, le cache, les requêtes parallèles et les appels HTTP asynchrones.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+# Technologies utilisées
 
-### `npm test`
+- React.js
+- JavaScript ES6
+- Fetch API
+- Axios
+- JSON Server
+- CSS3
+- LocalStorage
+- FormData
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+# Installation du projet
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 1. Création du projet
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npx create-react-app tp11-http-client
+cd tp11-http-client
+````
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 2. Installation des dépendances
 
-### `npm run eject`
+```bash
+npm install axios
+npm install -g json-server
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+# Lancement du projet
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 1. Démarrer JSON Server
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+json-server --watch db.json --port 3001
+```
 
-## Learn More
+## 2. Démarrer React
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+npm start
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+---
 
-### Code Splitting
+# Structure du projet
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```txt
+src/
+├── components/
+│   ├── FetchStudents.js
+│   ├── FetchArticleDetails.js
+│   ├── FileSender.js
+│   ├── AxiosArticles.js
+│   └── AxiosTools.js
+├── services/
+│   ├── axiosClient.js
+│   ├── authManager.js
+│   └── cacheManager.js
+├── hooks/
+│   └── useHttpRequest.js
+├── App.js
+└── App.css
+```
 
-### Analyzing the Bundle Size
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+# Fonctionnalités réalisées
 
-### Making a Progressive Web App
+## Partie Fetch API
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+* Récupération des étudiants
+* Ajout d’étudiants
+* Gestion des erreurs HTTP
+* Gestion des timeouts avec AbortController
+* Récupération des détails d’un article
+* Upload de fichiers
 
-### Advanced Configuration
+## Partie Axios
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+* Configuration d’une instance Axios
+* Intercepteurs de requêtes et réponses
+* CRUD complet des articles
+* Upload avec barre de progression
+* Recherche avec cache
+* Requêtes parallèles avec Promise.all
 
-### Deployment
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+# Endpoints API utilisés
 
-### `npm run build` fails to minify
+```txt
+GET    /students
+POST   /students
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+GET    /articles
+POST   /articles
+DELETE /articles/:id
+
+GET    /messages
+```
+
+---
+
+# Différence entre Fetch et Axios
+
+## Fetch API
+
+### Avantages
+
+* API native du navigateur
+* Pas besoin d’installation
+* Léger et rapide
+
+### Inconvénients
+
+* Gestion des erreurs moins pratique
+* Pas de progression upload native
+* Plus de code nécessaire
+
+---
+
+## Axios
+
+### Avantages
+
+* Syntaxe plus simple
+* Gestion automatique du JSON
+* Intercepteurs
+* Timeout intégré
+* Upload avec progression
+* Gestion des erreurs améliorée
+
+### Inconvénients
+
+* Dépendance externe
+* Taille supplémentaire du projet
+
+---
+
+# Résultat obtenu
+
+L’application permet :
+
+* D’ajouter et afficher des étudiants
+* D’afficher les détails d’articles
+* D’envoyer des fichiers
+* De créer et supprimer des articles
+* D’effectuer des recherches HTTP
+* D’utiliser un système de cache
+* D’exécuter plusieurs requêtes en parallèle
+
+---
+
+# Conclusion
+
+
+https://github.com/user-attachments/assets/760929da-005b-4fad-845a-5f2d2c65b0ad
+
+
+
+
+Ce TP nous a permis de comprendre le fonctionnement des communications HTTP dans une application React moderne.
+
+Nous avons appris à utiliser Fetch API et Axios pour envoyer et recevoir des données depuis un backend REST, gérer les erreurs, effectuer des uploads de fichiers et optimiser les performances grâce au cache et aux requêtes parallèles.
+
+---
+
+```
+```
