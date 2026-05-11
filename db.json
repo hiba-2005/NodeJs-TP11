@@ -1,0 +1,49 @@
+{
+  "students": [
+    {
+      "id": "1",
+      "fullName": "Sara Alaoui",
+      "email": "sara@example.com",
+      "level": "Admin"
+    },
+    {
+      "id": "2",
+      "fullName": "Youssef Amrani",
+      "email": "youssef@example.com",
+      "level": "User"
+    },
+    {
+      "id": "3",
+      "fullName": "Nadia Bennis",
+      "email": "nadia@example.com",
+      "level": "User"
+    },
+    {
+      "fullName": "hajar",
+      "email": "hajar@gmail.com",
+      "level": "User",
+      "id": "93hVmNJw5Ug"
+    }
+  ],
+  "articles": [
+    {
+      "id": "1",
+      "title": "Découverte de Fetch",
+      "writer": "Sara Alaoui",
+      "body": "Fetch permet d’envoyer des requêtes HTTP depuis le navigateur."
+    }
+  ],
+  "messages": [
+    {
+      "id": "1",
+      "articleId": 1,
+      "content": "Très bon article."
+    },
+    {
+      "id": "2",
+      "articleId": 2,
+      "content": "Axios est vraiment pratique."
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
